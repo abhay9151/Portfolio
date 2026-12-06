@@ -16,7 +16,7 @@ async function send(q){q=q.trim();if(!q||busy)return;busy=true;input.value='';ad
   generationConfig:{maxOutputTokens:1500,temperature:.5}};
  try{
   const key=(C.GEMINI_API_KEY||'').trim();
-  const url=key?`https://generativelanguage.googleapis.com/v1beta/models/${C.MODEL||'gemini-2.5-flash'}:generateContent?key=${key}`:C.PROXY;
+  const url=key?`https://generativelanguage.googleapis.com/v1beta/models/${C.MODEL||'gemini-3.5-flash-lite'}:generateContent?key=${key}`:C.PROXY;
   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   const txt=await r.text();let j;try{j=JSON.parse(txt)}catch{throw new Error((key?'':'No API key found in config.js. ')+'Server replied '+r.status)}
   if(!r.ok)throw new Error(j.error?.message||('HTTP '+r.status));
